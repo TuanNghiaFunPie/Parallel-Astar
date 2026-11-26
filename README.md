@@ -1,31 +1,31 @@
-# Parallel A* Pathfinding on GPU using CUDA
+﻿# Parallel A* Pathfinding on GPU using CUDA
 
 A high-performance implementation of the A* pathfinding algorithm optimized for GPU execution using CUDA, compared against sequential CPU implementations. This project demonstrates parallel computing techniques applied to real-world routing problems on the Hanoi street network.
 
-## 📋 Project Overview
+## ðŸ“‹ Project Overview
 
 This project implements and benchmarks:
 - **CPU Sequential A***: Single-threaded baseline in Python
 - **GPU Parallel A***: Task-level parallelism with multiple threads per block
 
 **Dataset**: OpenStreetMap road network of Hanoi (~45,000 nodes, ~120,000 edges)
-- Coverage: Hoàn Kiếm and Ba Đình districts
+- Coverage: HoÃ n Kiáº¿m and Ba ÄÃ¬nh districts
 - Graph type: Directed network (preserves one-way streets)
 - Graph Format: Compressed Sparse Row (CSR) - optimized for sparse graph storage and GPU memory efficiency
 
 ---
 
-## 🎯 Key Features
+## ðŸŽ¯ Key Features
 
-✅ **GPU Acceleration**: CUDA implementation for massive parallelism  
-✅ **Real-world Data**: OSM street network with realistic pathfinding queries  
-✅ **Benchmark Suite**: Scalability analysis with 10 and 1,000 query batches  
-✅ **Visualization**: Interactive maps showing query locations and optimal paths  
-✅ **Cross-Platform**: Works on Windows, Linux, macOS with relative paths
+âœ… **GPU Acceleration**: CUDA implementation for massive parallelism  
+âœ… **Real-world Data**: OSM street network with realistic pathfinding queries  
+âœ… **Benchmark Suite**: Scalability analysis with 10 and 1,000 query batches  
+âœ… **Visualization**: Interactive maps showing query locations and optimal paths  
+âœ… **Cross-Platform**: Works on Windows, Linux, macOS with relative paths
 
 ---
 
-## 🔧 Prerequisites & Installation
+## ðŸ”§ Prerequisites & Installation
 
 ### System Requirements
 
@@ -62,8 +62,8 @@ This project implements and benchmarks:
 
 **1. Clone or download the project:**
 ```bash
-git clone https://github.com/your-username/parallel-astar.git
-cd parallel-astar
+git clone https://github.com/TuanNghiaFunPie/Parallel-Astar.git
+cd Parallel-Astar
 ```
 
 **2. Create Python virtual environment:**
@@ -99,7 +99,7 @@ nvcc --version  # Verify CUDA Toolkit
 
 ---
 
-## 🚀 Quick Start - Running Benchmarks
+## ðŸš€ Quick Start - Running Benchmarks
 
 ### Method 1: Using Build Scripts (Recommended)
 
@@ -153,35 +153,35 @@ python script/06_visualize_1000_queries.py  # Map with 1000 queries
 
 ---
 
-## 📁 Project Structure
+## ðŸ“ Project Structure
 
 ```
 parallel-astar/
-├── script/                    # Main source code
-│   ├── 01_download_osm.py    # Download Hanoi street network from OSM
-│   ├── 02_build_csr.py       # Convert graph to CSR format
-│   ├── 03_generate_queries.py # Generate pathfinding queries
-│   ├── 04-06_visualize*.py   # Visualization scripts
-│   ├── cpu_seq_10.py         # CPU baseline (10 queries)
-│   ├── cpu_seq_1000.py       # CPU baseline (1000 queries)
-│   ├── gpu_par_block_threads_10.cu    # GPU implementation (10 queries)
-│   ├── gpu_par_block_threads_1000.cu  # GPU implementation (1000 queries)
-│   ├── compile_and_run.sh    # Build script (Linux/macOS)
-│   └── compile_and_run.bat   # Build script (Windows)
-├── data/                     # OSM graph & query data
-│   ├── hanoi_hoankiem_badinh.graphml  # Original OSM graph
-│   ├── graph_csr.npz         # CSR format (row_ptr, col_index, data)
-│   ├── queries_10.txt        # 10 landmark queries
-│   ├── queries_1000.txt      # 1000 random queries
-│   └── *.html                # Interactive map visualizations
-├── cache/                    # Internal cache (query results)
-├── requirements.txt          # Python dependencies
-├── README.md                 # This file
-├── SETUP.md                  # Detailed setup (for reference)
-├── IMPLEMENTATION_NOTES.md   # Technical deep dive
-├── CONTRIBUTING.md           # Contribution guidelines
-├── LICENSE                   # MIT License
-└── .gitignore               # Git ignore patterns
+â”œâ”€â”€ script/                    # Main source code
+â”‚   â”œâ”€â”€ 01_download_osm.py    # Download Hanoi street network from OSM
+â”‚   â”œâ”€â”€ 02_build_csr.py       # Convert graph to CSR format
+â”‚   â”œâ”€â”€ 03_generate_queries.py # Generate pathfinding queries
+â”‚   â”œâ”€â”€ 04-06_visualize*.py   # Visualization scripts
+â”‚   â”œâ”€â”€ cpu_seq_10.py         # CPU baseline (10 queries)
+â”‚   â”œâ”€â”€ cpu_seq_1000.py       # CPU baseline (1000 queries)
+â”‚   â”œâ”€â”€ gpu_par_block_threads_10.cu    # GPU implementation (10 queries)
+â”‚   â”œâ”€â”€ gpu_par_block_threads_1000.cu  # GPU implementation (1000 queries)
+â”‚   â”œâ”€â”€ compile_and_run.sh    # Build script (Linux/macOS)
+â”‚   â””â”€â”€ compile_and_run.bat   # Build script (Windows)
+â”œâ”€â”€ data/                     # OSM graph & query data
+â”‚   â”œâ”€â”€ hanoi_hoankiem_badinh.graphml  # Original OSM graph
+â”‚   â”œâ”€â”€ graph_csr.npz         # CSR format (row_ptr, col_index, data)
+â”‚   â”œâ”€â”€ queries_10.txt        # 10 landmark queries
+â”‚   â”œâ”€â”€ queries_1000.txt      # 1000 random queries
+â”‚   â””â”€â”€ *.html                # Interactive map visualizations
+â”œâ”€â”€ cache/                    # Internal cache (query results)
+â”œâ”€â”€ requirements.txt          # Python dependencies
+â”œâ”€â”€ README.md                 # This file
+â”œâ”€â”€ SETUP.md                  # Detailed setup (for reference)
+â”œâ”€â”€ IMPLEMENTATION_NOTES.md   # Technical deep dive
+â”œâ”€â”€ CONTRIBUTING.md           # Contribution guidelines
+â”œâ”€â”€ LICENSE                   # MIT License
+â””â”€â”€ .gitignore               # Git ignore patterns
 ```
 
 **Separation of Concerns:**
@@ -192,14 +192,14 @@ parallel-astar/
 
 ---
 
-## 📚 Documentation
+## ðŸ“š Documentation
 
 - **[IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md)** - Technical architecture, algorithm details, GPU optimization strategies
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - How to contribute, code style, PR guidelines
 
 ---
 
-## ⚙️ Troubleshooting
+## âš™ï¸ Troubleshooting
 
 ### Python Import Errors
 ```bash
@@ -233,7 +233,7 @@ chmod +x compile_and_run.sh
 
 ---
 
-## 📊 Benchmark Results
+## ðŸ“Š Benchmark Results
 
 Expected performance (on NVIDIA GTX 1080):
 - **CPU (10 queries)**: ~150-200 ms
@@ -244,7 +244,7 @@ See output files in `data/` after running benchmarks.
 
 ---
 
-## 📖 FAQ
+## ðŸ“– FAQ
 
 **Q: Why CSR format?**  
 A: Road networks are sparse. CSR saves ~98% memory vs dense matrix (0.66 MB vs 8 GB).
@@ -260,13 +260,13 @@ A: GPU floating-point operations have minor precision variations; CPU is determi
 
 ---
 
-## 📄 License
+## ðŸ“„ License
 
 MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-## 🤝 Contributing
+## ðŸ¤ Contributing
 
 We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
@@ -275,114 +275,114 @@ We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 **Questions?** Open an issue or check [IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md) for technical details.
 ---
 
-## 🔧 Chi tiết Thuật toán
+## ðŸ”§ Chi tiáº¿t Thuáº­t toÃ¡n
 
-### Thuật toán A* (A* Pathfinding)
+### Thuáº­t toÃ¡n A* (A* Pathfinding)
 
-**Công thức:** $f(n) = g(n) + h(n)$
+**CÃ´ng thá»©c:** $f(n) = g(n) + h(n)$
 
-- $g(n)$: Chi phí thực tế từ điểm bắt đầu đến nút $n$
-- $h(n)$: Ước lượng heuristic từ $n$ đến đích (khoảng cách Euclidean trên tọa độ UTM)
-- $f(n)$: Tổng chi phí ước tính
+- $g(n)$: Chi phÃ­ thá»±c táº¿ tá»« Ä‘iá»ƒm báº¯t Ä‘áº§u Ä‘áº¿n nÃºt $n$
+- $h(n)$: Æ¯á»›c lÆ°á»£ng heuristic tá»« $n$ Ä‘áº¿n Ä‘Ã­ch (khoáº£ng cÃ¡ch Euclidean trÃªn tá»a Ä‘á»™ UTM)
+- $f(n)$: Tá»•ng chi phÃ­ Æ°á»›c tÃ­nh
 
-**Cơ chế hoạt động:**
-- Duy trì **Open Set**: Hàng đợi ưu tiên (min-heap) sắp xếp theo f-score
-- Duy trì **Closed Set**: Tập hợp các nút đã đánh giá
-- Luôn mở rộng nút có f-score nhỏ nhất
-- Dừng khi đạt đến đích
+**CÆ¡ cháº¿ hoáº¡t Ä‘á»™ng:**
+- Duy trÃ¬ **Open Set**: HÃ ng Ä‘á»£i Æ°u tiÃªn (min-heap) sáº¯p xáº¿p theo f-score
+- Duy trÃ¬ **Closed Set**: Táº­p há»£p cÃ¡c nÃºt Ä‘Ã£ Ä‘Ã¡nh giÃ¡
+- LuÃ´n má»Ÿ rá»™ng nÃºt cÃ³ f-score nhá» nháº¥t
+- Dá»«ng khi Ä‘áº¡t Ä‘áº¿n Ä‘Ã­ch
 
-**Tính chất Admissible:**
-Vì $h(n)$ là khoảng cách Euclidean (không bao giờ đánh giá quá cao chi phí thực tế), nên A* luôn tìm ra đường đi tối ưu.
+**TÃ­nh cháº¥t Admissible:**
+VÃ¬ $h(n)$ lÃ  khoáº£ng cÃ¡ch Euclidean (khÃ´ng bao giá» Ä‘Ã¡nh giÃ¡ quÃ¡ cao chi phÃ­ thá»±c táº¿), nÃªn A* luÃ´n tÃ¬m ra Ä‘Æ°á»ng Ä‘i tá»‘i Æ°u.
 
-### Biểu diễn Đồ thị: Compressed Sparse Row (CSR)
+### Biá»ƒu diá»…n Äá»“ thá»‹: Compressed Sparse Row (CSR)
 
-**Tại sao CSR?**
-- **Tiết kiệm bộ nhớ:** $O(N + E)$ so với $O(N^2)$ của ma trận kề
-  - Dày đặc: 45K × 45K = **2.025 tỷ ô** ≈ **8GB** (không khả thi)
-  - CSR: ~45K + 120K = **165K ô** ≈ **0.66MB** (khả thi)
-- **Truy cập bộ nhớ GPU tối ưu (Coalescing):** Dữ liệu liên tục → cache tốt
-- **Tìm kiếm lân cận nhanh:** `neighbors(u) = col_index[row_ptr[u]:row_ptr[u+1]]`
+**Táº¡i sao CSR?**
+- **Tiáº¿t kiá»‡m bá»™ nhá»›:** $O(N + E)$ so vá»›i $O(N^2)$ cá»§a ma tráº­n ká»
+  - DÃ y Ä‘áº·c: 45K Ã— 45K = **2.025 tá»· Ã´** â‰ˆ **8GB** (khÃ´ng kháº£ thi)
+  - CSR: ~45K + 120K = **165K Ã´** â‰ˆ **0.66MB** (kháº£ thi)
+- **Truy cáº­p bá»™ nhá»› GPU tá»‘i Æ°u (Coalescing):** Dá»¯ liá»‡u liÃªn tá»¥c â†’ cache tá»‘t
+- **TÃ¬m kiáº¿m lÃ¢n cáº­n nhanh:** `neighbors(u) = col_index[row_ptr[u]:row_ptr[u+1]]`
 
-**Cấu trúc CSR:**
+**Cáº¥u trÃºc CSR:**
 ```
-row_ptr[i]     = chỉ số bắt đầu trong col_index cho các lân cận của nút i
-col_index[]    = ID nút đích (kích thước = số cạnh)
-edge_weight[]  = trọng số cạnh/chiều dài (kích thước = số cạnh)
+row_ptr[i]     = chá»‰ sá»‘ báº¯t Ä‘áº§u trong col_index cho cÃ¡c lÃ¢n cáº­n cá»§a nÃºt i
+col_index[]    = ID nÃºt Ä‘Ã­ch (kÃ­ch thÆ°á»›c = sá»‘ cáº¡nh)
+edge_weight[]  = trá»ng sá»‘ cáº¡nh/chiá»u dÃ i (kÃ­ch thÆ°á»›c = sá»‘ cáº¡nh)
 ```
 
-**Ví dụ:**
+**VÃ­ dá»¥:**
 ```
-Đồ thị: 0→1(w=5), 0→2(w=3), 2→1(w=2)
+Äá»“ thá»‹: 0â†’1(w=5), 0â†’2(w=3), 2â†’1(w=2)
 
 CSR:
   row_ptr   = [0, 2, 2, 3]
   col_index = [1, 2, 1]
   weights   = [5, 3, 2]
 
-Lân cận(0) = col_index[0:2] = {1, 2}, trọng số = {5, 3}
+LÃ¢n cáº­n(0) = col_index[0:2] = {1, 2}, trá»ng sá»‘ = {5, 3}
 ```
 
-### Chiến lược Song song hóa trên GPU
+### Chiáº¿n lÆ°á»£c Song song hÃ³a trÃªn GPU
 
-**Task-level Parallelism:** Một block xử lý một truy vấn
-- **Cấp độ song song:** Tất cả các truy vấn (1000 blocks chạy song song cho 1000 queries)
-- **Trong mỗi block:** Nhiều threads ($T = 128$ hoặc 256 threads) hợp tác xử lý cùng một truy vấn A*
+**Task-level Parallelism:** Má»™t block xá»­ lÃ½ má»™t truy váº¥n
+- **Cáº¥p Ä‘á»™ song song:** Táº¥t cáº£ cÃ¡c truy váº¥n (1000 blocks cháº¡y song song cho 1000 queries)
+- **Trong má»—i block:** Nhiá»u threads ($T = 128$ hoáº·c 256 threads) há»£p tÃ¡c xá»­ lÃ½ cÃ¹ng má»™t truy váº¥n A*
 
-**Chi tiết implement:**
+**Chi tiáº¿t implement:**
 
 ```cuda
-// Một block = một query
+// Má»™t block = má»™t query
 __global__ void astarKernel(...) {
-    int qid = blockIdx.x;  // Query ID từ block
+    int qid = blockIdx.x;  // Query ID tá»« block
     
-    // Threads trong block hợp tác:
-    // - Thread 0: Quản lý open_set (min-heap)
-    // - Threads 0..T-1: Khởi tạo song song, cập nhật g_score
-    // - __syncthreads(): Đồng bộ hóa
+    // Threads trong block há»£p tÃ¡c:
+    // - Thread 0: Quáº£n lÃ½ open_set (min-heap)
+    // - Threads 0..T-1: Khá»Ÿi táº¡o song song, cáº­p nháº­t g_score
+    // - __syncthreads(): Äá»“ng bá»™ hÃ³a
 }
 ```
 
 **Shared Memory Usage:**
 ```
-- s_heapSize: Kích thước open_set (heap)
-- s_expanded: Số lượng nút đã mở rộng
-- s_maxQ: Kích thước tối đa của queue
-- s_to_push[64]: Nút cần thêm vào heap
+- s_heapSize: KÃ­ch thÆ°á»›c open_set (heap)
+- s_expanded: Sá»‘ lÆ°á»£ng nÃºt Ä‘Ã£ má»Ÿ rá»™ng
+- s_maxQ: KÃ­ch thÆ°á»›c tá»‘i Ä‘a cá»§a queue
+- s_to_push[64]: NÃºt cáº§n thÃªm vÃ o heap
 ```
 
-**Ưu điểm:**
-- ✓ Nhiều queries chạy song song (throughput cao)
-- ✓ Threads trong block hợp tác → khởi tạo nhanh
-- ✓ Shared memory chia sẻ dữ liệu hiệu quả
+**Æ¯u Ä‘iá»ƒm:**
+- âœ“ Nhiá»u queries cháº¡y song song (throughput cao)
+- âœ“ Threads trong block há»£p tÃ¡c â†’ khá»Ÿi táº¡o nhanh
+- âœ“ Shared memory chia sáº» dá»¯ liá»‡u hiá»‡u quáº£
 
 **Tradeoff:**
-- Một block chỉ xử lý được 1 query (không song song hóa trong query)
-- Nếu query nhỏ, một số threads sẽ không làm việc
+- Má»™t block chá»‰ xá»­ lÃ½ Ä‘Æ°á»£c 1 query (khÃ´ng song song hÃ³a trong query)
+- Náº¿u query nhá», má»™t sá»‘ threads sáº½ khÃ´ng lÃ m viá»‡c
 
 ---
 
-## 📊 Kết quả Benchmark
+## ðŸ“Š Káº¿t quáº£ Benchmark
 
-### Các chỉ số Đo lường
+### CÃ¡c chá»‰ sá»‘ Äo lÆ°á»ng
 
-Mỗi benchmark thu thập:
-1. **Thời gian thực hiện (ms)**: Tổng thời gian cho tất cả queries
-2. **Số nút mở rộng**: Số nút được A* đánh giá (chỉ số hiệu quả thuật toán)
-3. **Speedup**: Thời gian CPU / Thời gian GPU
+Má»—i benchmark thu tháº­p:
+1. **Thá»i gian thá»±c hiá»‡n (ms)**: Tá»•ng thá»i gian cho táº¥t cáº£ queries
+2. **Sá»‘ nÃºt má»Ÿ rá»™ng**: Sá»‘ nÃºt Ä‘Æ°á»£c A* Ä‘Ã¡nh giÃ¡ (chá»‰ sá»‘ hiá»‡u quáº£ thuáº­t toÃ¡n)
+3. **Speedup**: Thá»i gian CPU / Thá»i gian GPU
 4. **Throughput**: Queries per second
 
-### Kỳ vọng Hiệu năng
+### Ká»³ vá»ng Hiá»‡u nÄƒng
 
-| Triển khai | Batch | Thời gian (ms) | Nút mở rộng | Speedup |
+| Triá»ƒn khai | Batch | Thá»i gian (ms) | NÃºt má»Ÿ rá»™ng | Speedup |
 |---|---|---|---|---|
-| CPU tuần tự | 10 | ~100-300 | ~500-1000/query | 1.0× |
-| GPU parallel | 10 | ~30-100 | ~500-1000/query | 2-5× |
-| CPU tuần tự | 1000 | ~10,000-30,000 | ~500-1000/query | 1.0× |
-| GPU parallel | 1000 | ~1,000-5,000 | ~500-1000/query | 5-15× |
+| CPU tuáº§n tá»± | 10 | ~100-300 | ~500-1000/query | 1.0Ã— |
+| GPU parallel | 10 | ~30-100 | ~500-1000/query | 2-5Ã— |
+| CPU tuáº§n tá»± | 1000 | ~10,000-30,000 | ~500-1000/query | 1.0Ã— |
+| GPU parallel | 1000 | ~1,000-5,000 | ~500-1000/query | 5-15Ã— |
 
-**Lưu ý:** Thời gian thực tế phụ thuộc vào GPU, CPU, độ phức tạp query, và số threads/block.
+**LÆ°u Ã½:** Thá»i gian thá»±c táº¿ phá»¥ thuá»™c vÃ o GPU, CPU, Ä‘á»™ phá»©c táº¡p query, vÃ  sá»‘ threads/block.
 
-**Cách chạy benchmark:**
+**CÃ¡ch cháº¡y benchmark:**
 ```bash
 # 10 queries
 python script/cpu_seq_10.py
@@ -395,61 +395,61 @@ cd script && ./gpu_par_block_threads_1000
 
 ---
 
-## 💡 Chi tiết Triển khai
+## ðŸ’¡ Chi tiáº¿t Triá»ƒn khai
 
-### Tối ưu hóa Bộ nhớ trên GPU
+### Tá»‘i Æ°u hÃ³a Bá»™ nhá»› trÃªn GPU
 
-**Shared Memory (mỗi block):**
+**Shared Memory (má»—i block):**
 ```cuda
-__shared__ int s_heapSize;     // Kích thước open_set
-__shared__ int s_expanded;     // Nút đã mở rộng
-__shared__ Node s_to_push[64]; // Buffer thêm nút vào heap
+__shared__ int s_heapSize;     // KÃ­ch thÆ°á»›c open_set
+__shared__ int s_expanded;     // NÃºt Ä‘Ã£ má»Ÿ rá»™ng
+__shared__ Node s_to_push[64]; // Buffer thÃªm nÃºt vÃ o heap
 ```
 
 **Global Memory:**
 ```cuda
-float* g         // g_score array (V phần tử)
-int* p           // parent array (V phần tử)
-Node* heap       // open_set heap (V phần tử)
-bool* closed     // closed set (V phần tử)
+float* g         // g_score array (V pháº§n tá»­)
+int* p           // parent array (V pháº§n tá»­)
+Node* heap       // open_set heap (V pháº§n tá»­)
+bool* closed     // closed set (V pháº§n tá»­)
 ```
 
 **Registers:** Loop counters, temporary values
 
-### Chiến lược Đồng bộ hóa
+### Chiáº¿n lÆ°á»£c Äá»“ng bá»™ hÃ³a
 
-- **Block-level:** `__syncthreads()` để threads hợp tác
-- **Query-level:** Không cần đồng bộ giữa blocks (query độc lập)
+- **Block-level:** `__syncthreads()` Ä‘á»ƒ threads há»£p tÃ¡c
+- **Query-level:** KhÃ´ng cáº§n Ä‘á»“ng bá»™ giá»¯a blocks (query Ä‘á»™c láº­p)
 
-### Khởi tạo Hiệu quả
+### Khá»Ÿi táº¡o Hiá»‡u quáº£
 
 ```cuda
-// Threads chia sẻ khởi tạo arrays
+// Threads chia sáº» khá»Ÿi táº¡o arrays
 for(int i=threadIdx.x; i<V; i+=blockDim.x){
     g[i] = INFINITY;
     p[i] = -1;
     closed[i] = false;
 }
-__syncthreads();  // Đợi tất cả threads
+__syncthreads();  // Äá»£i táº¥t cáº£ threads
 ```
 
-### Quản lý Open Set (Min-Heap)
+### Quáº£n lÃ½ Open Set (Min-Heap)
 
-Thread 0 chính quản lý heap:
-- **Push:** Thêm nút mới vào heap (bubble-up)
-- **Pop:** Lấy nút có f-score nhỏ nhất (heapify-down)
-- **Thread khác:** Chỉ đọc kết quả thông qua shared memory
+Thread 0 chÃ­nh quáº£n lÃ½ heap:
+- **Push:** ThÃªm nÃºt má»›i vÃ o heap (bubble-up)
+- **Pop:** Láº¥y nÃºt cÃ³ f-score nhá» nháº¥t (heapify-down)
+- **Thread khÃ¡c:** Chá»‰ Ä‘á»c káº¿t quáº£ thÃ´ng qua shared memory
 
-### Hàm Heuristic
+### HÃ m Heuristic
 
-- **Khoảng cách Euclidean:** Tính trên tọa độ UTM (mét)
-- **Admissible:** Không bao giờ đánh giá quá cao chi phí thực tế
-- **Consistent:** $h(n) \leq \text{cost}(n \to m) + h(m)$ cho mọi cạnh
+- **Khoáº£ng cÃ¡ch Euclidean:** TÃ­nh trÃªn tá»a Ä‘á»™ UTM (mÃ©t)
+- **Admissible:** KhÃ´ng bao giá» Ä‘Ã¡nh giÃ¡ quÃ¡ cao chi phÃ­ thá»±c táº¿
+- **Consistent:** $h(n) \leq \text{cost}(n \to m) + h(m)$ cho má»i cáº¡nh
 
-**Công thức:**
+**CÃ´ng thá»©c:**
 $$h(n) = \sqrt{(x_n - x_{\text{goal}})^2 + (y_n - y_{\text{goal}})^2}$$
 
-Cách tính trên GPU (CUDA):
+CÃ¡ch tÃ­nh trÃªn GPU (CUDA):
 ```cuda
 float heuristic(int u, int goal, const float* coords) {
     float dx = coords[2*u] - coords[2*goal];
@@ -460,22 +460,22 @@ float heuristic(int u, int goal, const float* coords) {
 
 ---
 
-## 📈 Phân tích Scaling
+## ðŸ“ˆ PhÃ¢n tÃ­ch Scaling
 
 **10 queries:**
-- Kiểm tra tính đúng của thuật toán
-- Overhead kernel launch có ảnh hưởng
+- Kiá»ƒm tra tÃ­nh Ä‘Ãºng cá»§a thuáº­t toÃ¡n
+- Overhead kernel launch cÃ³ áº£nh hÆ°á»Ÿng
 
 **1000 queries:**
-- Cho thấy lợi ích song song hóa
-- GPU hoàn toàn chiếm ưu thế
+- Cho tháº¥y lá»£i Ã­ch song song hÃ³a
+- GPU hoÃ n toÃ n chiáº¿m Æ°u tháº¿
 - Amortized kernel overhead
 
-**Xu hướng:** GPU tốt hơn CPU khi số lượng queries tăng.
+**Xu hÆ°á»›ng:** GPU tá»‘t hÆ¡n CPU khi sá»‘ lÆ°á»£ng queries tÄƒng.
 
 ---
 
-## 🛠️ Biên dịch từ Source
+## ðŸ› ï¸ BiÃªn dá»‹ch tá»« Source
 
 ### Windows
 ```bash
@@ -493,7 +493,7 @@ nvcc -O2 gpu_par_block_threads_10.cu -o gpu_par_block_threads_10
 
 ---
 
-## 📚 Công nghệ Sử dụng
+## ðŸ“š CÃ´ng nghá»‡ Sá»­ dá»¥ng
 
 - **CUDA C++**: GPU programming, parallel algorithms
 - **Python**: Data preprocessing, CPU baseline
@@ -501,26 +501,26 @@ nvcc -O2 gpu_par_block_threads_10.cu -o gpu_par_block_threads_10
 - **NetworkX**: Graph data structures
 - **NumPy**: Array processing
 - **Folium**: Interactive mapping
-- **Pyproj**: Coordinate transformation (lat/lon ↔ UTM)
+- **Pyproj**: Coordinate transformation (lat/lon â†” UTM)
 
 ---
 
-## 📄 Nguồn Dữ liệu
+## ðŸ“„ Nguá»“n Dá»¯ liá»‡u
 
-- **Mạng đường Hà Nội:** OpenStreetMap (qua thư viện OSMnx)
-- **Phạm vi:** Quận Hoàn Kiếm và Ba Đình
-- **Loại mạng:** Các đường xe ô tô (drive)
-- **Số nút:** ~45,000 | **Số cạnh:** ~120,000
-
----
-
-## 📝 Giấy phép
-
-MIT License - Xem file LICENSE để chi tiết
+- **Máº¡ng Ä‘Æ°á»ng HÃ  Ná»™i:** OpenStreetMap (qua thÆ° viá»‡n OSMnx)
+- **Pháº¡m vi:** Quáº­n HoÃ n Kiáº¿m vÃ  Ba ÄÃ¬nh
+- **Loáº¡i máº¡ng:** CÃ¡c Ä‘Æ°á»ng xe Ã´ tÃ´ (drive)
+- **Sá»‘ nÃºt:** ~45,000 | **Sá»‘ cáº¡nh:** ~120,000
 
 ---
 
-## 🔗 Tài liệu Tham khảo
+## ðŸ“ Giáº¥y phÃ©p
+
+MIT License - Xem file LICENSE Ä‘á»ƒ chi tiáº¿t
+
+---
+
+## ðŸ”— TÃ i liá»‡u Tham kháº£o
 
 - [A* Search Algorithm - Wikipedia](https://en.wikipedia.org/wiki/A*_search_algorithm)
 - [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
@@ -530,29 +530,30 @@ MIT License - Xem file LICENSE để chi tiết
 
 ---
 
-## ❓ Câu hỏi Thường gặp
+## â“ CÃ¢u há»i ThÆ°á»ng gáº·p
 
-**Q: Tại sao GPU chậm hơn CPU với 10 queries?**  
-A: Overhead khởi tạo kernel. GPU tỏa sáng khi queries > 100+ khi amortized overhead.
+**Q: Táº¡i sao GPU cháº­m hÆ¡n CPU vá»›i 10 queries?**  
+A: Overhead khá»Ÿi táº¡o kernel. GPU tá»a sÃ¡ng khi queries > 100+ khi amortized overhead.
 
-**Q: Tôi có thể dùng thành phố khác không?**  
-A: Có! Sửa `script/01_download_osm.py` để chỉ định khu vực khác via `ox.geocode_to_gdf()`.
+**Q: TÃ´i cÃ³ thá»ƒ dÃ¹ng thÃ nh phá»‘ khÃ¡c khÃ´ng?**  
+A: CÃ³! Sá»­a `script/01_download_osm.py` Ä‘á»ƒ chá»‰ Ä‘á»‹nh khu vá»±c khÃ¡c via `ox.geocode_to_gdf()`.
 
-**Q: Tại sao CSR thay vì ma trận kề?**  
-A: CSR tiết kiệm 99.9% bộ nhớ cho đồ thị thưa + GPU coalesced access nhanh hơn.
+**Q: Táº¡i sao CSR thay vÃ¬ ma tráº­n ká»?**  
+A: CSR tiáº¿t kiá»‡m 99.9% bá»™ nhá»› cho Ä‘á»“ thá»‹ thÆ°a + GPU coalesced access nhanh hÆ¡n.
 
-**Q: Số threads per block tối ưu là bao nhiêu?**  
-A: Thường 128 hoặc 256 threads. Phụ thuộc GPU, register pressure, shared memory.
+**Q: Sá»‘ threads per block tá»‘i Æ°u lÃ  bao nhiÃªu?**  
+A: ThÆ°á»ng 128 hoáº·c 256 threads. Phá»¥ thuá»™c GPU, register pressure, shared memory.
 
-**Q: Làm sao để profile GPU code?**  
-A: Dùng NVIDIA Nsight Systems:
+**Q: LÃ m sao Ä‘á»ƒ profile GPU code?**  
+A: DÃ¹ng NVIDIA Nsight Systems:
 ```bash
 nsys profile ./script/gpu_par_block_threads_10
 ```
 
-**Q: Kết quả đường đi có khác nhau giữa CPU và GPU không?**  
-A: Không - cả hai cùng implement A*, chỉ khác phần cứng thực thi.
+**Q: Káº¿t quáº£ Ä‘Æ°á»ng Ä‘i cÃ³ khÃ¡c nhau giá»¯a CPU vÃ  GPU khÃ´ng?**  
+A: KhÃ´ng - cáº£ hai cÃ¹ng implement A*, chá»‰ khÃ¡c pháº§n cá»©ng thá»±c thi.
 
 ---
 
-**Cập nhật cuối:** Tháng 6, 2026  
+**Cáº­p nháº­t cuá»‘i:** ThÃ¡ng 6, 2026  
+

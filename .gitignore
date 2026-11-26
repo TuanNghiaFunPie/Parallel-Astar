@@ -88,3 +88,43 @@ tmp/
 # Keep data structure but ignore content
 !data/.gitkeep
 !cache/.gitkeep
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Generated datasets and cache
+cache/
+data/*
+!data/.gitkeep
+
+# Compiled CUDA binaries
+*.exe
+*.o
+*.obj
+*.out
+*.so
+*.dll
+script/gpu_par_block_threads_10
+script/gpu_par_block_threads_1000
+
+# IDE settings
+.vscode/
+.idea/
+
+# Environment and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
